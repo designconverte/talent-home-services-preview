@@ -1,0 +1,52 @@
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url("../fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face { font-family: 'Mona Fallback'; src: local('Arial'); size-adjust: 103%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+
+:root {
+  --t-charcoal: #141414;
+  --t-coal: #0C0C0C;
+  --t-graphite: #1D1D1C;
+  --t-iron: #2A2927;
+  --t-gold: #D9AA4F;
+  --t-gold-hi: #F5C164;
+  --t-gold-ink: #7A4F08;
+  --t-pine: #E6D3B0;
+  --t-clap: #F6F3EC;
+  --t-paper: #FFFDF8;
+  --t-ink: #141414;
+  --t-pencil: #57534C;
+  --t-ash: #A8A39A;
+  --t-error: #F08A6E;
+  --t-error-ink: #A8321E;
+  --t-line-dk: rgba(230, 211, 176, .14);
+  --t-line: rgba(20, 20, 20, .13);
+  --t-stud-dk: rgba(230, 211, 176, .05);
+  --t-stud: rgba(20, 20, 20, .05);
+  --t-display: 'Mona Sans', 'Mona Fallback', system-ui, sans-serif;
+  --t-text: 'Mona Sans', 'Mona Fallback', system-ui, sans-serif;
+  --t-r-sm: 4px;
+  --t-r-md: 10px;
+  --t-r-lg: 18px;
+  --t-r-xl: 26px;
+  --t-ease: cubic-bezier(.2, .7, .1, 1);
+  --t-ease-io: cubic-bezier(.65, 0, .35, 1);
+  --t-d-fast: 180ms;
+  --t-d: 420ms;
+  --t-d-build: 700ms;
+  --t-d-light: 900ms;
+  --t-oc: 48px;
+  --hdr-h: 72px;
+  --cs-form-accent: var(--t-gold);
+  --cs-form-duration: 420ms;
+  color-scheme: dark;
+}
+@media (max-width: 1023px) {
+  :root { --hdr-h: 60px; }
+}
