@@ -363,14 +363,30 @@
     });
   })();
 
-  /* ═════ 2 · the words get marked as they come up the page ═════ */
+  /* ═════ 2 · the tape measure: the scroll pulls the blade; on phones it also walks the tape until the visitor swipes ═════ */
   (function () {
-    var rows = $$('[data-say] q span');
-    if (!rows.length || reduce) return;
-    var raf = 0;
-    function upd() { raf = 0; var vh = window.innerHeight; rows.forEach(function (r) { r.style.setProperty('--p', clamp((vh * 0.86 - r.getBoundingClientRect().top) / (vh * 0.34), 0, 1).toFixed(3)); }); }
-    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-    window.addEventListener('resize', upd);
+    var view = $('[data-track]');
+    if (!view || reduce) return;
+    var sec = view.closest('.track'), tape = $('.mtape', view), blade = $('.mtape__blade', view), stops = $$('.stop', view), raf = 0, taken = false;
+    sec.classList.add('is-scrub');
+    function upd() {
+      raf = 0;
+      var vh = window.innerHeight, top = sec.getBoundingClientRect().top, wide = isDesktop();
+      var t = wide ? clamp((vh * 0.8 - top) / (vh * 0.5), 0, 1) : clamp((vh * 0.8 - top) / (vh * 0.7), 0, 1);
+      var p = taken ? 1 : wide ? t : clamp(0.3 + t * 0.85, 0, 1);
+      blade.style.setProperty('--p', p.toFixed(4));
+      var end = blade.offsetLeft + blade.offsetWidth * p;
+      stops.forEach(function (s) { s.classList.toggle('is-on', s.offsetLeft + 24 <= end); });
+      if (!wide && !taken) view.scrollLeft = clamp((t - 0.4) / 0.58, 0, 1) * (tape.offsetWidth - view.clientWidth);
+    }
+    var kick = function () { if (!raf) raf = requestAnimationFrame(upd); };
+    /* a sideways swipe or the keyboard takes the tape; a vertical swipe is just the page scrolling */
+    var sx = 0, sy = 0;
+    view.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    view.addEventListener('touchmove', function (e) { var dx = Math.abs(e.touches[0].clientX - sx), dy = Math.abs(e.touches[0].clientY - sy); if (dx > 8 && dx > dy) { taken = true; kick(); } }, { passive: true });
+    view.addEventListener('focus', function () { if (view.matches(':focus-visible')) { taken = true; kick(); } });
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
     upd();
   })();
 
