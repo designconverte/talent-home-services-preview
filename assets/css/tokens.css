@@ -1,23 +1,13 @@
 
 @font-face {
-  font-family: 'Bricolage Grotesque';
-  src: url("../fonts/bricolage-display.woff2") format("woff2");
-  font-weight: 600 800;
-  font-stretch: 88% 100%;
+  font-family: 'Mona Sans';
+  src: url("../fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Instrument Sans';
-  src: url("../fonts/instrument-text.woff2") format("woff2");
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face { font-family: 'Bricolage Fallback'; src: local('Arial'); size-adjust: 96%; ascent-override: 96%; descent-override: 26%; line-gap-override: 0%; }
-@font-face { font-family: 'Instrument Fallback'; src: local('Arial'); size-adjust: 97%; ascent-override: 98%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: 'Mona Fallback'; src: local('Arial'); size-adjust: 103%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
 
 :root {
   --t-charcoal: #141414;
@@ -39,8 +29,8 @@
   --t-line: rgba(20, 20, 20, .13);
   --t-stud-dk: rgba(230, 211, 176, .05);
   --t-stud: rgba(20, 20, 20, .05);
-  --t-display: 'Bricolage Grotesque', 'Bricolage Fallback', system-ui, sans-serif;
-  --t-text: 'Instrument Sans', 'Instrument Fallback', system-ui, sans-serif;
+  --t-display: 'Mona Sans', 'Mona Fallback', system-ui, sans-serif;
+  --t-text: 'Mona Sans', 'Mona Fallback', system-ui, sans-serif;
   --t-r-sm: 4px;
   --t-r-md: 10px;
   --t-r-lg: 18px;
