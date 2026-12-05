@@ -22,11 +22,11 @@
 <link rel="icon" href="/talent-home-services-preview/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/talent-home-services-preview/assets/img/icon-180.png">
 <link rel="preload" href="/talent-home-services-preview/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-
 <link rel="stylesheet" href="/talent-home-services-preview/assets/css/tokens.css">
 <link rel="stylesheet" href="/talent-home-services-preview/assets/css/form.css">
 <link rel="stylesheet" href="/talent-home-services-preview/assets/css/site.css">
 <link rel="stylesheet" href="/talent-home-services-preview/assets/css/home-v2.css">
+
 <script defer src="/talent-home-services-preview/assets/js/cs-config.js"></script>
 <script defer src="/talent-home-services-preview/assets/js/cs-track.js"></script>
 <script defer src="/talent-home-services-preview/assets/js/cs-lead-form.js"></script>
@@ -45,6 +45,8 @@
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.2 1.03 6L12 16.95 6.62 19.8l1.03-6L3.3 9.6l6-.9z"/></symbol>
     <symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M3.5 10.5h17v10h-17zM3.5 14h17M12 10.5v10M9 12.2h1M14 12.2h1M5 3.5h14v4H5zM8.5 5.5h1M14.5 5.5h1"/></symbol>
     <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v2.5a5.5 5.5 0 0 1-5.5 5.5h-7A5.5 5.5 0 0 1 3 14.5zM6 12V5.8a2.3 2.3 0 0 1 4.5-.6M9 7.5l2.5-1M7 20l-1 1.5M17 20l1 1.5"/></symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 10.5V8a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 8v2.5M3.5 10.5a1.5 1.5 0 0 1 1.5 1.5v2h14v-2a1.5 1.5 0 1 1 3 0v5.5h-21V12a1.5 1.5 0 0 1 1.5-1.5zM5 17.5v2M19 17.5v2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
     <symbol id="i-basement" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5M3 13h18M5 13v8h14v-8M8 21v-2.5h3V16h3v-2.5"/></symbol>
     <symbol id="i-deck" viewBox="0 0 24 24"><path d="M2.5 13h19M4 13v8M20 13v8M2.5 16.5h19M4 13V5M20 13V5M4 5.5h16M8 5.5V13M12 5.5V13M16 5.5V13"/></symbol>
     <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V3.5h12V21M3 21h18M14.5 12.5h1"/></symbol>
@@ -78,11 +80,16 @@
     </a>
     <nav class="hdr__nav" aria-label="Main">
       <ul>
-        <li><a href="/talent-home-services-preview/#work">Our work</a></li>
-        <li><a href="/talent-home-services-preview/#services">Services</a></li>
+        <li><a href="/talent-home-services-preview/#work" data-here>Our work</a></li>
+        <li class="hdr__drop"><a href="/talent-home-services-preview/#services" aria-haspopup="true">Services<svg class="ic" aria-hidden="true"><use href="#i-chev"></use></svg></a>
+          <ul class="hdr__sub">
+            <li><a href="/talent-home-services-preview/basement-finishing/" data-path="/basement-finishing/" data-cta-location="header-menu">Basement finishing</a></li>
+            <li><a href="/talent-home-services-preview/#services" data-cta-location="header-menu">All services</a></li>
+          </ul>
+        </li>
         <li><a href="/talent-home-services-preview/#johnny">Johnny</a></li>
-        <li><a href="/talent-home-services-preview/#reviews">Reviews</a></li>
-        <li><a href="/talent-home-services-preview/#areas">Areas</a></li>
+        <li><a href="/talent-home-services-preview/#reviews" data-here>Reviews</a></li>
+        <li><a href="/talent-home-services-preview/#areas" data-here>Areas</a></li>
       </ul>
     </nav>
     <div class="hdr__act">
@@ -255,6 +262,7 @@
         <ul>
           <li><a href="/talent-home-services-preview/#behind">Behind the walls</a></li>
           <li><a href="/talent-home-services-preview/#services">Services</a></li>
+          <li><a href="/talent-home-services-preview/basement-finishing/" data-path="/basement-finishing/">Basement finishing</a></li>
           <li><a href="/talent-home-services-preview/#areas">Areas</a></li>
           <li><a href="/talent-home-services-preview/?audience=gc#estimate" data-gc-link data-cta="footer-gc" data-cta-location="footer">General contractors</a></li>
         </ul>
@@ -283,11 +291,15 @@
   <nav class="smenu__nav" aria-label="Mobile">
     <ul>
       <li><a href="/talent-home-services-preview/#behind" data-menu-link><span aria-hidden="true">01</span>Behind the walls</a></li>
-      <li><a href="/talent-home-services-preview/#work" data-menu-link><span aria-hidden="true">02</span>Our work</a></li>
-      <li><a href="/talent-home-services-preview/#services" data-menu-link><span aria-hidden="true">03</span>Services</a></li>
+      <li><a href="/talent-home-services-preview/#work" data-menu-link data-here><span aria-hidden="true">02</span>Our work</a></li>
+      <li><a href="/talent-home-services-preview/#services" data-menu-link><span aria-hidden="true">03</span>Services</a>
+        <ul class="smenu__subs">
+          <li><a href="/talent-home-services-preview/basement-finishing/" data-path="/basement-finishing/" data-menu-link data-cta-location="menu">Basement finishing</a></li>
+        </ul>
+      </li>
       <li><a href="/talent-home-services-preview/#johnny" data-menu-link><span aria-hidden="true">04</span>Johnny</a></li>
-      <li><a href="/talent-home-services-preview/#reviews" data-menu-link><span aria-hidden="true">05</span>Reviews</a></li>
-      <li><a href="/talent-home-services-preview/#areas" data-menu-link><span aria-hidden="true">06</span>Areas</a></li>
+      <li><a href="/talent-home-services-preview/#reviews" data-menu-link data-here><span aria-hidden="true">05</span>Reviews</a></li>
+      <li><a href="/talent-home-services-preview/#areas" data-menu-link data-here><span aria-hidden="true">06</span>Areas</a></li>
     </ul>
   </nav>
   <div class="smenu__foot">

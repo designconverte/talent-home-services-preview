@@ -52,6 +52,13 @@
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 
+  /* the same menu on every page: "Our work / Reviews / Areas" (data-here) stay on the current page when it has that
+     section (service pages have #work, #reviews and #areas); without it they go to the home's */
+  $$('a[data-here]').forEach(function (a) {
+    var h = a.getAttribute('href') || '', id = h.slice(h.indexOf('#'));
+    if (id.length > 1 && $(id)) a.setAttribute('href', id);
+  });
+
   var NS = 'http://www.w3.org/2000/svg';
 
   /* ── reveals (after load, only what is still below the fold: nothing on screen blinks) ── */
@@ -134,17 +141,31 @@
     var nowEl = $('[data-step-now]', form);
     var needErr = $('[data-need-error]', form);
 
+    // answers that are not module fields but belong to one project (the basement page's parts): "Basement plan: …"
+    function extras() {
+      var by = {}, svc = svcOf(form), own = $$('[data-detail-key]', form);
+      // the final sentence has no parts of its own: it carries the ones picked up top
+      if (!own.length && heroForm && form !== heroForm) own = $$('[data-detail-key]', heroForm);
+      own.forEach(function (i) {
+        if (!i.checked || i.disabled || (i.getAttribute('data-detail-for') && i.getAttribute('data-detail-for') !== svc)) return;
+        var k = i.getAttribute('data-detail-key');
+        (by[k] = by[k] || []).push(i.value);
+      });
+      return by;
+    }
     function compose() {
       var sms = one(form, 'sms_consent');
-      var parts = [];
+      var parts = [], ex = extras();
       if (form.getAttribute('data-audience') === 'gc') parts.push('Audience: General contractor');
+      Object.keys(ex).forEach(function (k) { parts.push(k + ': ' + ex[k].join(', ')); });
       if (one(form, 'size')) parts.push('Size: ' + one(form, 'size'));
       if (one(form, 'when')) parts.push('Start: ' + one(form, 'when'));
       parts.push('Text messages: ' + (sms || 'unanswered'));
       if (details) details.value = parts.join(' | ').slice(0, 1000);
       if (sumBox && sumText) {
         var zip = (form.querySelector('[name="zip"]') || {}).value || '';
-        var bits = [form.getAttribute('data-audience') === 'gc' ? 'GC' : '', NAMES[svcOf(form)] || '', one(form, 'size'), one(form, 'when'), /^\d{5}$/.test(zip) ? 'ZIP ' + zip : ''].filter(Boolean);
+        var exl = []; Object.keys(ex).forEach(function (k) { exl = exl.concat(ex[k]); });
+        var bits = [form.getAttribute('data-audience') === 'gc' ? 'GC' : '', NAMES[svcOf(form)] || '', exl.join(' + '), one(form, 'size'), one(form, 'when'), /^\d{5}$/.test(zip) ? 'ZIP ' + zip : ''].filter(Boolean);
         sumText.textContent = bits.join(' · ');
         sumBox.hidden = bits.length === 0;
         var rm = Rooms ? Rooms.of(svcOf(form)) : '';
@@ -267,7 +288,7 @@
       if (o.service && onStep1) {
         var r = heroForm.querySelector('input[name="service"][value="' + o.service + '"]');
         if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); pickRoom(r, true); }
-      } else if (onStep1) { var f0 = heroForm.querySelector('[name="service"]'); if (f0) f0.focus({ preventScroll: true }); }
+      } else if (onStep1) { var f0 = heroForm.querySelector('[data-first-field]') || heroForm.querySelector('[name="service"]'); if (f0) f0.focus({ preventScroll: true }); }
     }, wait);
   }
   $$('[data-service], [data-go-estimate]').forEach(function (a) {
