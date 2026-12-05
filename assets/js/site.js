@@ -133,6 +133,14 @@
   var forms = $$('form[data-cs-form]');
   function svcOf(form) { var el = form.querySelector('[name="service"]'); if (!el) return ''; if (el.tagName === 'SELECT') return el.value; var c = form.querySelector('[name="service"]:checked'); return c ? c.value : ''; }
   function one(form, name) { var el = form.querySelector('[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  /* the radio of the project in this form (or, for the final sentence's select, the hero's radio with the same value):
+     service pages whose request goes as "doors-and-small-repairs" (stairs, built-ins, floors) name it there
+     (data-name for the ticket, data-project for the request: "Project: Stairs & finish carpentry") */
+  function projOf(form) {
+    var v = svcOf(form), r = form.querySelector('input[name="service"]:checked');
+    if (!r && v && heroForm && form !== heroForm) r = heroForm.querySelector('input[name="service"][value="' + v + '"]');
+    return r && r.value === v ? r : null;
+  }
 
   forms.forEach(function (form) {
     var details = $('[data-details]', form);
@@ -155,8 +163,9 @@
     }
     function compose() {
       var sms = one(form, 'sms_consent');
-      var parts = [], ex = extras();
+      var parts = [], ex = extras(), pr = projOf(form);
       if (form.getAttribute('data-audience') === 'gc') parts.push('Audience: General contractor');
+      if (pr && pr.getAttribute('data-project')) parts.push('Project: ' + pr.getAttribute('data-project'));
       Object.keys(ex).forEach(function (k) { parts.push(k + ': ' + ex[k].join(', ')); });
       if (one(form, 'size')) parts.push('Size: ' + one(form, 'size'));
       if (one(form, 'when')) parts.push('Start: ' + one(form, 'when'));
@@ -165,7 +174,7 @@
       if (sumBox && sumText) {
         var zip = (form.querySelector('[name="zip"]') || {}).value || '';
         var exl = []; Object.keys(ex).forEach(function (k) { exl = exl.concat(ex[k]); });
-        var bits = [form.getAttribute('data-audience') === 'gc' ? 'GC' : '', NAMES[svcOf(form)] || '', exl.join(' + '), one(form, 'size'), one(form, 'when'), /^\d{5}$/.test(zip) ? 'ZIP ' + zip : ''].filter(Boolean);
+        var bits = [form.getAttribute('data-audience') === 'gc' ? 'GC' : '', (pr && pr.getAttribute('data-name')) || NAMES[svcOf(form)] || '', exl.join(' + '), one(form, 'size'), one(form, 'when'), /^\d{5}$/.test(zip) ? 'ZIP ' + zip : ''].filter(Boolean);
         sumText.textContent = bits.join(' · ');
         sumBox.hidden = bits.length === 0;
         var rm = Rooms ? Rooms.of(svcOf(form)) : '';
