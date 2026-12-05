@@ -205,6 +205,15 @@
 .scope { border-top: 1px solid var(--t-line); }
 .work__track::before, .wcard::before { display: none; }
 
+@media (min-width: 1024px) {
+  .work__rail { --cw: clamp(240px, min(28vw, (100svh - 300px) * .8), 460px); }
+  .work__track { gap: 20px; }
+  .wcard__btn { aspect-ratio: 4 / 5; }
+  .wcard__cap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 56px 18px 16px; gap: 8px; border-radius: 0 0 var(--t-r-lg) var(--t-r-lg); background: linear-gradient(180deg, rgba(12, 12, 12, 0), rgba(12, 12, 12, .55) 38%, rgba(12, 12, 12, .86)); font-size: 16px; line-height: 1.35; color: #fff; text-wrap: balance; pointer-events: none; }
+  .work__head { margin-bottom: clamp(18px, 2.6vh, 32px); }
+  .work__plate { margin-top: 16px; }
+}
+
 @media (min-width: 1024px) and (max-height: 800px) {
   .hero { padding-top: calc(var(--hdr-h) + 10px); padding-bottom: 20px; }
   .rtile__face .room { width: 66%; }
